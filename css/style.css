@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #673de6;
+  --primary-hover: #5025d1;
+  --primary-light: #ece8fd;
+  --accent: #00d084;
+  --accent-glow: rgba(0, 208, 132, 0.35);
+  --dark-bg: #0f1026;
+  --card-bg: #181938;
+  --card-border: rgba(103, 61, 230, 0.25);
+}
+
+* {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Custom Gradients & Glows */
+.gradient-primary {
+  background: linear-gradient(135deg, #673de6 0%, #8c52ff 50%, #b34bfd 100%);
+}
+
+.gradient-dark {
+  background: radial-gradient(circle at 50% 0%, #1f1a44 0%, #0d0e1d 75%);
+}
+
+.glow-purple {
+  box-shadow: 0 0 40px rgba(103, 61, 230, 0.4);
+}
+
+.glow-green {
+  box-shadow: 0 0 30px rgba(0, 208, 132, 0.4);
+}
+
+.glass-card {
+  background: rgba(26, 28, 60, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(140, 82, 255, 0.5);
+  box-shadow: 0 16px 32px -8px rgba(103, 61, 230, 0.3);
+}
+
+/* Featured Card Special Border */
+.popular-card {
+  background: linear-gradient(180deg, rgba(35, 33, 85, 0.9) 0%, rgba(20, 21, 48, 0.95) 100%);
+  border: 2px solid #8c52ff;
+  position: relative;
+}
+
+.popular-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(90deg, #673de6, #00d084, #8c52ff);
+  z-index: -1;
+  border-radius: 1.1rem;
+  animation: borderRotate 4s linear infinite;
+}
+
+/* Animations */
+@keyframes borderRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Coupon Badge Shine Animation */
+.badge-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 80%
+  );
+  transform: rotate(30deg);
+  animation: shine 4s infinite linear;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  20%, 100% { transform: translateX(100%) rotate(30deg); }
+}
+
+/* Toast styling */
+#toast {
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+#toast.hide {
+  transform: translateY(100px);
+  opacity: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0e1d;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2656;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #673de6;
+}
